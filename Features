@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Feature Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --paper: #FFFFFF;
+    --ink: #2B2823;
+    --ink-soft: #6B6558;
+    --ink-faint: #A8A196;
+    --line: rgba(43,40,35,0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 100px; }
+
+  /* Header */
+  header {
+    padding: 64px 0 32px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  header p.sub {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin: 0 auto 28px;
+    max-width: 560px;
+  }
+  header .intro {
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  header .intro strong { color: var(--ink); }
+  header .note {
+    text-align: left;
+    background: #FFF8EC;
+    border: 1px solid #F3DFB8;
+    border-radius: var(--radius);
+    padding: 18px 26px;
+    font-size: 0.88rem;
+    color: #8A6A2E;
+    font-style: italic;
+  }
+
+  /* Sticky tier nav */
+  nav.jump {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250,248,244,0.9);
+    backdrop-filter: blur(8px);
+    padding: 16px 0;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.jump .row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  nav.jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  nav.jump a:hover { transform: translateY(-1px); border-color: var(--dot); }
+  nav.jump .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+
+  /* Tier section */
+  section.tier { margin-bottom: 56px; scroll-margin-top: 84px; }
+  .tier-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+  .tier-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+  }
+  .tier-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .tier-tagline {
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin: 0 0 20px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px 16px;
+    box-shadow: 0 1px 2px rgba(43,40,35,0.03);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -16px rgba(43,40,35,0.18);
+    border-color: var(--accent);
+  }
+  .card .rank {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px -2px rgba(0,0,0,0.25);
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .card p.desc {
+    margin: 0 0 16px;
+    font-size: 0.87rem;
+    color: var(--ink-soft);
+    min-height: 40px;
+  }
+
+  .links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    text-align: center;
+  }
+  a.pill.filled {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border: 1px solid transparent;
+  }
+  a.pill.filled:hover { background: var(--accent); color: #fff; }
+  span.pill.placeholder {
+    color: var(--ink-faint);
+    border: 1.5px dashed var(--line);
+    background: transparent;
+    cursor: default;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 0.82rem;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-style: italic;
+  }
+
+  /* Tier accent variables */
+  #tier-s { --accent: #E8935B; --accent-dark: #A5602C; --accent-soft: #FBE6D3; --dot: #E8935B; }
+  #tier-a { --accent: #6FBE8F; --accent-dark: #2F7A50; --accent-soft: #DEF4E7; --dot: #6FBE8F; }
+  #tier-b { --accent: #74A7D9; --accent-dark: #2E5F8F; --accent-soft: #DDEAF8; --dot: #74A7D9; }
+  #tier-c { --accent: #B48AE0; --accent-dark: #6E4497; --accent-soft: #EEE1FA; --dot: #B48AE0; }
+  #tier-d { --accent: #A79F92; --accent-dark: #5F594E; --accent-soft: #ECE8E1; --dot: #A79F92; }
+
+  @media (max-width: 560px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Claude Code Feature Directory</h1>
+    <p class="sub">An index of Claude Code features, grouped by tier — with a spot for your own demo recording and detailed guide, once made.</p>
+    <div class="intro">
+      <strong>How to use this:</strong> each card below has two link slots — <em>Watch demo</em> and <em>Full guide</em>. They'll show as dashed placeholders until a real link is added. Send me a link (or a file) for any feature and I'll wire it in, or edit the <code>FEATURES</code> data near the bottom of this file directly.
+    </div>
+    <div class="note">
+      Note: this directory reflects one creator's personal ranking from a review video, not an official Anthropic ranking. Terms like "Ultracode," "Ultraplan," and "Ultrareview" may be the reviewer's own shorthand rather than official product names — worth confirming against Anthropic's docs when writing the detailed guide for those.
+    </div>
+  </header>
+
+  <nav class="jump">
+    <div class="row">
+      <a href="#tier-s"><span class="dot" style="background:#E8935B"></span>S Tier</a>
+      <a href="#tier-a"><span class="dot" style="background:#6FBE8F"></span>A Tier</a>
+      <a href="#tier-b"><span class="dot" style="background:#74A7D9"></span>B Tier</a>
+      <a href="#tier-c"><span class="dot" style="background:#B48AE0"></span>C Tier</a>
+      <a href="#tier-d"><span class="dot" style="background:#A79F92"></span>D Tier</a>
+    </div>
+  </nav>
+
+  <div id="tiers"></div>
+
+  <footer>Maintained internally · add demo and guide links as they're created</footer>
+</div>
+
+<script>
+const TIERS = [
+  {
+    id: "tier-s", key: "S", title: "S Tier — Top ranked", tagline: "The highest-ranked features, individually ordered #1–12.",
+    ranked: true,
+    features: [
+      { rank:1, name:"Skills", desc:"Reusable /skills folders that teach Claude your own workflows", demo:"", guide:"" },
+      { rank:2, name:"Status Line", desc:"A scriptable live status bar: context, effort, anything you script in", demo:"", guide:"" },
+      { rank:3, name:"Routines", desc:"Cloud agents that run on a schedule with your laptop closed", demo:"", guide:"" },
+      { rank:4, name:"Remote Control", desc:"Drive your local Claude Code session from your phone or the web", demo:"", guide:"" },
+      { rank:5, name:"/loop", desc:"Repeat a prompt on an interval until a condition is met", demo:"", guide:"" },
+      { rank:6, name:"Subagents", desc:"Spin off background agents, each in its own context window", demo:"", guide:"" },
+      { rank:7, name:"/rewind", desc:"Roll back code and conversation to any earlier checkpoint", demo:"", guide:"" },
+      { rank:8, name:"Agent Teams", desc:"A named team of agents that run in parallel and message each other", demo:"", guide:"" },
+      { rank:9, name:"Auto Memory", desc:"Remembers your preferences and patterns per repo, on its own", demo:"", guide:"" },
+      { rank:10, name:"(not captured yet)", desc:"Add this one once you have the source image or details", demo:"", guide:"" },
+      { rank:11, name:"Ultraplan", desc:"Offload planning to the cloud, review and comment in the browser", demo:"", guide:"" },
+      { rank:12, name:"/goal", desc:"Set a finish line and Claude keeps working until it is met", demo:"", guide:"" }
+    ]
+  },
+  {
+    id: "tier-a", key: "A", title: "A Tier — Honorable mentions", tagline: "Close to S tier, well worth adopting.",
+    ranked: false,
+    features: [
+      { name:"Google Workspace CLI", desc:"Runs Gmail, Drive, Docs, Sheets from the terminal", demo:"", guide:"" },
+      { name:"Dispatch", desc:"Start a task on your phone, Claude runs it on your desktop, sends the result", demo:"", guide:"" },
+      { name:"Claude Desktop App", desc:"The Mac and Windows home base for chat, Cowork, and connectors", demo:"", guide:"" },
+      { name:"Claude Design", desc:"Describe it and Claude builds polished designs, slides, and one-pagers", demo:"", guide:"" },
+      { name:"Plugins & Marketplace", desc:"Install bundles of skills, agents, and hooks from a marketplace", demo:"", guide:"" },
+      { name:"Workspace Connectors", desc:"Connect Gmail, Calendar, Drive so Claude works with your Google data", demo:"", guide:"" },
+      { name:"File Creation & Editing", desc:"Builds Excel, Word, PowerPoint, and PDF files you can download", demo:"", guide:"" },
+      { name:"Ultracode", desc:"Top effort tier: max reasoning plus auto multi-agent workflows", demo:"", guide:"" },
+      { name:"Effort Levels", desc:"Dial reasoning depth from low to max with /effort", demo:"", guide:"" },
+      { name:"Channels", desc:"Pipe Telegram, Discord, or iMessage into a live session, two-way", demo:"", guide:"" },
+      { name:"Hooks", desc:"Run your own commands automatically on session events", demo:"", guide:"" },
+      { name:"Auto Mode", desc:"Auto-approves safe actions, blocks risky ones, no constant prompts", demo:"", guide:"" },
+      { name:"/background", desc:"Push a session to the background and reattach later", demo:"", guide:"" },
+      { name:"Agent View", desc:"One dashboard of every background agent and its status", demo:"", guide:"" },
+      { name:"Plan Mode", desc:"Claude researches and proposes a plan before touching anything", demo:"", guide:"" },
+      { name:"/btw", desc:"Ask a quick side question without derailing the main task", demo:"", guide:"" },
+      { name:"/usage", desc:"Token and cost breakdown for your session", demo:"", guide:"" },
+      { name:"/context", desc:"See exactly what is filling your context window", demo:"", guide:"" },
+      { name:"Prompt Caching", desc:"Reuses repeated context so big sessions cost less and respond faster", demo:"", guide:"" }
+    ]
+  },
+  {
+    id: "tier-b", key: "B", title: "B Tier — Genuinely useful", tagline: "Solid features, just not top 30.",
+    ranked: false,
+    features: [
+      { name:"Dynamic Workflows", desc:"Claude writes a script that runs up to 1,000 agents for huge jobs", demo:"", guide:"" },
+      { name:"Git Worktrees", desc:"Run agents in isolated copies of your repo so they never collide", demo:"", guide:"" },
+      { name:"Ultrareview", desc:"A fleet of cloud agents verifies every bug before reporting it", demo:"", guide:"" },
+      { name:"/deep-research", desc:"Fans out web searches and returns one cited report", demo:"", guide:"" },
+      { name:"Claude in Chrome", desc:"A side panel that clicks, fills forms, and acts across your tabs", demo:"", guide:"" },
+      { name:"Artifact Apps", desc:"Build shareable apps powered by live Claude, no code", demo:"", guide:"" },
+      { name:"Computer Use", desc:"Claude points and clicks to run any app when there is no connector", demo:"", guide:"" },
+      { name:"Advanced Research", desc:"Chains searches across the web and your apps into a cited report", demo:"", guide:"" },
+      { name:"Projects", desc:"Workspaces that keep chats, files, and instructions together", demo:"", guide:"" },
+      { name:"Mobile Push", desc:"Phone alert when a long task finishes or needs you", demo:"", guide:"" },
+      { name:"Interactive Charts", desc:"Claude draws charts and diagrams right in the chat", demo:"", guide:"" },
+      { name:"Artifacts", desc:"Outputs render in a side panel you can edit live", demo:"", guide:"" },
+      { name:"Cross-Device Convo", desc:"Start on phone, continue on desktop in one thread", demo:"", guide:"" },
+      { name:"Browser Recording", desc:"Record a browser task once, Claude repeats it on demand", demo:"", guide:"" },
+      { name:"Memory", desc:"Carries relevant context from past chats into new ones", demo:"", guide:"" },
+      { name:"Connectors Directory", desc:"Browse and add vetted connectors", demo:"", guide:"" },
+      { name:"Claude for M365", desc:"Native Claude inside Word, Excel, PowerPoint, and Outlook", demo:"", guide:"" }
+    ]
+  },
+  {
+    id: "tier-c", key: "C", title: "C Tier — Fine, just not core", tagline: "Useful in the right moment, not everyday tools.",
+    ranked: false,
+    features: [
+      { name:"Voice Mode", desc:"Full spoken conversations, hands-free", demo:"", guide:"" },
+      { name:"Cowork", desc:"Anthropic's no-terminal agent desktop for knowledge work", demo:"", guide:"" },
+      { name:"Interactive Connectors", desc:"Add and manage MCP connectors right inside the CLI", demo:"", guide:"" },
+      { name:"Citations", desc:"Grounds answers in your documents with exact citations", demo:"", guide:"" },
+      { name:"Chat Search", desc:"Search across all your past conversations", demo:"", guide:"" },
+      { name:"Claude in Slack", desc:"Mention @Claude in Slack and it does the task, posts back", demo:"", guide:"" },
+      { name:"Local File Access", desc:"Connect a folder so Claude reads and organizes your files", demo:"", guide:"" },
+      { name:"Cowork Plugins", desc:"Bundles of skills and connectors for Cowork", demo:"", guide:"" },
+      { name:"Cowork Projects", desc:"Group Cowork tasks into a persistent workspace", demo:"", guide:"" },
+      { name:"Incognito Chats", desc:"A chat that is not saved, remembered, or trained on", demo:"", guide:"" },
+      { name:"/teleport", desc:"Pull a Claude web session down into your terminal", demo:"", guide:"" }
+    ]
+  },
+  {
+    id: "tier-d", key: "D", title: "D Tier — Table-stakes and plumbing", tagline: "Real and useful, just nobody's favorite feature.",
+    ranked: false,
+    features: [
+      { name:"Memory Files (CLAUDE.md)", desc:"A file Claude reads every session to know your project", demo:"", guide:"" },
+      { name:"Context Lifecycle", desc:"/clear, /compact, /resume to manage the conversation", demo:"", guide:"" },
+      { name:"Web Search", desc:"Claude searches the web and cites its sources", demo:"", guide:"" },
+      { name:"Permissions", desc:"Control what Claude can do without asking", demo:"", guide:"" },
+      { name:"Fast Mode", desc:"Opus with faster output, toggle with /fast", demo:"", guide:"" },
+      { name:"File Uploads", desc:"Drop in images, PDFs, and docs", demo:"", guide:"" },
+      { name:"Output Styles", desc:"Change how Claude formats its answers", demo:"", guide:"" },
+      { name:"Headless Mode", desc:"Run Claude as a one-shot command in scripts", demo:"", guide:"" },
+      { name:"Sandboxed Bash", desc:"Run shell commands safely in a sandbox", demo:"", guide:"" },
+      { name:"Transcript Viewer", desc:"Scroll back through the whole session (Ctrl+O)", demo:"", guide:"" },
+      { name:"History Search", desc:"Search your past prompts (Ctrl+R)", demo:"", guide:"" },
+      { name:"Shell Mode", desc:"Run a raw shell command with the ! prefix", demo:"", guide:"" },
+      { name:"Voice Dictation", desc:"Talk instead of type with /voice", demo:"", guide:"" },
+      { name:"Custom Themes", desc:"Change the CLI color theme", demo:"", guide:"" },
+      { name:"IDE Extension", desc:"Claude Code inside VS Code and JetBrains", demo:"", guide:"" },
+      { name:"Mobile Apps", desc:"Claude on iOS and Android", demo:"", guide:"" },
+      { name:"Code Review", desc:"Claude reviews your git diff with /code-review", demo:"", guide:"" }
+    ]
+  }
+];
+
+function pill(href, label, icon) {
+  if (href && href.trim() !== "") {
+    return `<a class="pill filled" href="${href}" target="_blank" rel="noopener">${icon} ${label}</a>`;
+  }
+  return `<span class="pill placeholder">${icon} ${label}</span>`;
+}
+
+function renderCard(f) {
+  const rankBadge = f.rank ? `<div class="rank">${f.rank}</div>` : "";
+  return `
+    <div class="card">
+      ${rankBadge}
+      <h3>${f.name}</h3>
+      <p class="desc">${f.desc}</p>
+      <div class="links">
+        ${pill(f.demo, "Watch demo", "▶")}
+        ${pill(f.guide, "Full guide", "📄")}
+      </div>
+    </div>`;
+}
+
+function renderTier(t) {
+  return `
+    <section class="tier" id="${t.id}">
+      <div class="tier-head">
+        <span class="tier-chip">Tier ${t.key}</span>
+        <h2>${t.title.replace(/^.*— /, "")}</h2>
+      </div>
+      <p class="tier-tagline">${t.tagline}</p>
+      <div class="card-grid">
+        ${t.features.map(renderCard).join("")}
+      </div>
+    </section>`;
+}
+
+document.getElementById("tiers").innerHTML = TIERS.map(renderTier).join("");
+</script>
+</body>
+</html>
